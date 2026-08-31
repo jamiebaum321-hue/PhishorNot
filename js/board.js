@@ -1,7 +1,8 @@
 /* ============================================================
    PHISH OR LEGIT — live leaderboard.
-   Immutable scores, four time windows, realtime updates with a
-   polling safety net. Add ?tv=1 for the booth TV display.
+   Immutable scores from the /api/board endpoint (Neon Postgres).
+   Re-pulls every few seconds; brand-new rows flash in and run
+   the ticker, so it reads as live. Add ?tv=1 for the booth TV.
    ============================================================ */
 (function () {
   "use strict";
@@ -15,32 +16,28 @@
   const HL = params.get("hl");
   if (TV) document.body.classList.add("tv");
 
-  const WINDOWS = { "24h": 24 * 3600e3, "72h": 72 * 3600e3, "7d": 7 * 24 * 3600e3, all: 0 };
   const LABELS = { "24h": "players in 24 hours", "72h": "players in 3 days", "7d": "players in 7 days", all: "players all-time" };
   let win = params.get("window") || "24h";
-  if (!WINDOWS.hasOwnProperty(win)) win = "24h";
+  if (!LABELS.hasOwnProperty(win)) win = "24h";
 
-  const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY);
   let rows = [];
+  let known = new Set();      /* ids we've already shown — new ones flash */
   let flashIds = new Set();
 
   /* ---------- data ---------- */
-  function cutoffIso() {
-    return WINDOWS[win] ? new Date(Date.now() - WINDOWS[win]).toISOString() : null;
-  }
-
   async function fetchBoard() {
-    let q = sb.from(C.T_SCORES)
-      .select("id,display_name,score,total,time_ms,compromised,client,created_at")
-      .order("score", { ascending: false })
-      .order("time_ms", { ascending: true })
-      .order("created_at", { ascending: true })
-      .limit(200);
-    const cut = cutoffIso();
-    if (cut) q = q.gte("created_at", cut);
-    const { data, error } = await q;
-    if (error) throw error;
-    rows = data || [];
+    const r = await fetch("/api/board?window=" + encodeURIComponent(win), { cache: "no-store" });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error((j && j.error) || "HTTP " + r.status);
+    rows = j.rows || [];
+    /* rows that are both unseen and genuinely recent get the fanfare */
+    const fresh = rows.filter((x) => !known.has(x.id) && Date.now() - new Date(x.created_at).getTime() < 120000);
+    if (known.size > 0 && fresh.length) {
+      fresh.forEach((x) => flashIds.add(x.id));
+      const f = fresh[0];
+      ticker(`<b>${esc(f.display_name)}</b> just scored ${f.score}/${f.total || 12} in ${fmt(f.time_ms)} ${f.score >= 10 ? "🔥" : f.score >= 7 ? "👏" : "🎣"}`);
+    }
+    rows.forEach((x) => known.add(x.id));
     render();
   }
 
@@ -84,7 +81,7 @@
     }
   }
 
-  /* ---------- realtime + polling ---------- */
+  /* ---------- ticker + status ---------- */
   let tickerTick = null;
   function ticker(msg) {
     const t = $("#ticker");
@@ -99,29 +96,16 @@
     $("#liveText").textContent = label;
   }
 
-  function subscribe() {
-    sb.channel("pol-scores")
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: C.T_SCORES }, (payload) => {
-        const r = payload.new;
-        const cut = cutoffIso();
-        if (cut && r.created_at < cut) return;
-        if (!rows.some((x) => x.id === r.id)) {
-          rows.push(r);
-          flashIds.add(r.id);
-          render();
-          ticker(`<b>${esc(r.display_name)}</b> just scored ${r.score}/${r.total || 12} in ${fmt(r.time_ms)} ${r.score >= 10 ? "🔥" : r.score >= 7 ? "👏" : "🎣"}`);
-        }
-      })
-      .subscribe((status) => {
-        if (status === "SUBSCRIBED") setLive(true, "LIVE");
-        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") setLive(false, "POLLING");
+  /* ---------- refresh loop ---------- */
+  function tick() {
+    fetchBoard()
+      .then(() => setLive(true, "LIVE"))
+      .catch((e) => {
+        console.warn("[board] fetch failed:", e && e.message);
+        setLive(false, "RECONNECTING");
+        if (!rows.length) $("#rows").innerHTML = `<div class="bd-empty">Couldn't reach the leaderboard.<br>Check the connection &mdash; retrying automatically.</div>`;
       });
   }
-
-  /* Poll as a safety net (and to age entries out of the window). */
-  setInterval(() => { fetchBoard().catch(() => {}); }, 30000);
-  /* Keep "when" labels fresh */
-  setInterval(() => { if (rows.length) render(); }, 60000);
 
   /* ---------- filters ---------- */
   document.querySelectorAll(".fbtn").forEach((b) => {
@@ -131,7 +115,7 @@
       p.set("window", win);
       if (TV) p.set("tv", "1");
       history.replaceState(null, "", "board.html?" + p.toString());
-      fetchBoard().catch(() => {});
+      tick();
     });
   });
 
@@ -147,8 +131,6 @@
 
   /* ---------- boot ---------- */
   $("#rows").innerHTML = `<div class="bd-empty">Loading the board&hellip;</div>`;
-  fetchBoard().catch((e) => {
-    console.warn("[board] initial fetch failed:", e && e.message);
-    $("#rows").innerHTML = `<div class="bd-empty">Couldn't reach the leaderboard.<br>Check the connection &mdash; retrying automatically.</div>`;
-  }).finally(() => { setLive(false, "POLLING"); subscribe(); });
+  tick();
+  setInterval(tick, C.BOARD_POLL_MS || 5000);
 })();

@@ -9,8 +9,12 @@
   const { esc, fmt, shuffle, uuid, registrable } = POL.util;
   const $ = (s) => document.querySelector(s);
 
-  const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY);
-  POL.sb = sb;
+  async function api(path, opts) {
+    const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((j && j.error) || "HTTP " + r.status);
+    return j;
+  }
 
   const game = {
     state: null,
@@ -62,15 +66,16 @@
        again at score time so no lead is lost while the game still runs. */
     if (player.saved) return;
     try {
-      const { error } = await sb.from(C.T_PLAYERS).insert({
-        id: player.id,
-        first_name: player.first.slice(0, 60),
-        last_name: player.last.slice(0, 60),
-        email: player.email.slice(0, 200),
-        phone: player.phone ? player.phone.slice(0, 40) : null,
-        source: "expo-game",
+      await api("/api/player", {
+        method: "POST",
+        body: JSON.stringify({
+          id: player.id,
+          first_name: player.first.slice(0, 60),
+          last_name: player.last.slice(0, 60),
+          email: player.email.slice(0, 200),
+          phone: player.phone ? player.phone.slice(0, 40) : null,
+        }),
       });
-      if (error) throw error;
       player.saved = true;
     } catch (e) {
       /* swallowed — retried before score submit */
@@ -304,31 +309,23 @@
   async function submitScore(t) {
     const S = game.state;
     if (S.submitted) return { ok: true, already: true };
-    const note = () => $("#boardnote");
     try {
       if (!player.saved) await savePlayer();
-      const row = {
-        player_id: player.saved ? player.id : null,
-        display_name: (player.first + " " + player.last).trim().slice(0, 80),
-        score: t.correct,
-        total: POL.EMAILS.length,
-        time_ms: S.endMs,
-        compromised: S.pwned.size,
-        client: game.skinKey,
-      };
-      const { data, error } = await sb.from(C.T_SCORES).insert(row).select("id").single();
-      if (error) throw error;
+      const j = await api("/api/score", {
+        method: "POST",
+        body: JSON.stringify({
+          player_id: player.saved ? player.id : null,
+          display_name: (player.first + " " + player.last).trim().slice(0, 80),
+          score: t.correct,
+          total: POL.EMAILS.length,
+          time_ms: S.endMs,
+          compromised: S.pwned.size,
+          client: game.skinKey,
+        }),
+      });
       S.submitted = true;
-      S.scoreId = data.id;
-
-      /* live rank within the last 24h */
-      const cutoff = new Date(Date.now() - 24 * 3600e3).toISOString();
-      const better = await sb.from(C.T_SCORES).select("id", { count: "exact", head: true })
-        .gte("created_at", cutoff)
-        .or(`score.gt.${t.correct},and(score.eq.${t.correct},time_ms.lt.${S.endMs})`);
-      const all = await sb.from(C.T_SCORES).select("id", { count: "exact", head: true })
-        .gte("created_at", cutoff);
-      return { ok: true, rank: (better.count ?? 0) + 1, of: all.count ?? 1 };
+      S.scoreId = j.id;
+      return { ok: true, rank: j.rank, of: j.of };
     } catch (e) {
       return { ok: false, err: e && e.message };
     }
