@@ -244,6 +244,24 @@ h1.big em { font-style: normal; color: var(--teal); text-shadow: 0 0 34px rgba(1
   .vbtn { flex: 1; justify-content: center; padding: 13px 10px; }
 }
 
+/* ---------- end-simulation button ---------- */
+#endsim {
+  position: fixed; right: 14px; bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  z-index: 62; display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(10, 13, 20, .92); border: 1px solid #2A3345; color: var(--ink-dim);
+  font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em;
+  text-transform: uppercase; padding: 10px 16px; border-radius: 100px;
+  backdrop-filter: blur(10px); box-shadow: 0 8px 30px rgba(0, 0, 0, .45);
+  transition: color .14s, border-color .14s, transform .14s;
+}
+#endsim:hover { color: #FF8A73; border-color: rgba(255, 107, 82, .55); transform: translateY(-1px); }
+#endsim svg { flex: none; }
+@media (max-width: 760px) {
+  #endsim { padding: 9px 13px; font-size: 10px; }
+  /* lift it above the verdict dock while an email is open */
+  #endsim.dockon { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
+
 /* ---------- link status bar ---------- */
 #linkbar {
   position: fixed; left: 0; bottom: 0; background: #202124; color: #fff;

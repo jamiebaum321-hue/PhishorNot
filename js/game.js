@@ -130,7 +130,7 @@
       const left = C.TOTAL_SECONDS - (performance.now() - S.startTs) / 1000;
       $("#timer").textContent = fmt(Math.max(0, Math.ceil(left)));
       $("#timer").classList.toggle("warn", left <= 45);
-      if (left <= 0) finish(true);
+      if (left <= 0) finish("timeout");
     }, 200);
     window.onbeforeunload = () => "Your round is still running.";
   }
@@ -163,6 +163,8 @@
     const S = game.state;
     if (S) S.current = id;
     const dock = $("#vdock");
+    const es = $("#endsim");
+    if (es) es.classList.toggle("dockon", id != null);
     if (id == null) { dock.classList.remove("on"); hideBar(); return; }
     const v = S.verdicts[id];
     $("#vq").textContent = v === undefined ? "Your call" : "Marked " + (v === "phish" ? "phishing" : "legit") + " — change it?";
@@ -333,7 +335,7 @@
   }
 
   /* ---------------- finish + results ---------------- */
-  function finish(timedOut) {
+  function finish(reason) {
     const S = game.state;
     if (!S || S.over) return;
     S.over = true;
@@ -351,7 +353,8 @@
 
     let line = `You caught <b>${t.caught} of ${phishTotal}</b> phishing emails and correctly cleared <b>${t.cleared} of ${safeTotal}</b> real ones.`;
     if (S.pwned.size > 0) line += ` <span class="hitline">You also clicked ${S.pwned.size} phishing link${S.pwned.size > 1 ? "s" : ""} &mdash; in a real inbox, one is all it takes.</span>`;
-    if (timedOut && t.unopened > 0) line += ` <span style="color:#E8C15E">The clock ran out with ${t.unopened} email${t.unopened > 1 ? "s" : ""} unjudged &mdash; those count as misses, the same way ignoring them would in real life.</span>`;
+    if (reason === "timeout" && t.unopened > 0) line += ` <span style="color:#E8C15E">The clock ran out with ${t.unopened} email${t.unopened > 1 ? "s" : ""} unjudged &mdash; those count as misses, the same way ignoring them would in real life.</span>`;
+    if (reason === "early" && t.unopened > 0) line += ` <span style="color:#E8C15E">You ended the simulation with ${t.unopened} email${t.unopened > 1 ? "s" : ""} unjudged &mdash; those count as misses.</span>`;
 
     const breakdown = S.order.map((id) => {
       const r = t.rows.find((x) => x.e.id === id);
@@ -471,6 +474,23 @@
     $("#stage").innerHTML = "";
     show("#s-landing");
   }
+
+  $("#endsim").addEventListener("click", () => {
+    const S = game.state;
+    if (!S || S.over) return;
+    const left = POL.EMAILS.length - Object.keys(S.verdicts).length;
+    modal(`
+      <h3>End the simulation?</h3>
+      <p>${left > 0
+        ? `<b style="color:#E8C15E">${left}</b> email${left > 1 ? "s are" : " is"} still unjudged &mdash; ${left > 1 ? "they" : "it"} will count as ${left > 1 ? "misses" : "a miss"}.`
+        : "You've judged everything."} Your score posts to the leaderboard as-is.</p>
+      <div class="mrow">
+        <button class="mbtn go" id="m-end">End now</button>
+        <button class="mbtn cancel" id="m-keep">Keep playing</button>
+      </div>`);
+    $("#m-keep").onclick = closeModal;
+    $("#m-end").onclick = () => { closeModal(); finish("early"); };
+  });
 
   $("#btn-play").addEventListener("click", () => show("#s-register"));
   $("#btn-continue").addEventListener("click", () => {

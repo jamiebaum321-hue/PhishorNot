@@ -81,7 +81,7 @@
           ${this.moreOpen ? item("spam", "report", "Spam", "", this.folder === "spam") + item("trash", "trash", "Trash", "", this.folder === "trash") : ""}
         </div>
         <div class="gm-labelhead"><span>Labels</span><button class="icbtn" data-act="sim" style="width:32px;height:32px" aria-label="Create new label">${I.m("add", 18)}</button></div>
-        <div class="gm-navitem" data-act="sim"><span class="gm-label-dot" style="background:#6FD3C7"></span><span>Expo leads</span></div>
+        <div class="gm-navitem" data-act="sim"><span class="gm-label-dot" style="background:#6FD3C7"></span><span>Flagged</span></div>
         <div class="gm-navitem" data-act="sim"><span class="gm-label-dot" style="background:#B99AFF"></span><span>Vendors</span></div>`;
       this.root.querySelector("#gmSide").innerHTML = html;
     },

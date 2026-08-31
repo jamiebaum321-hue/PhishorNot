@@ -22,7 +22,8 @@ machine — with a 30-second polling safety net behind it. Any number of people 
 3. **Pick an inbox** → **Gmailer** (webmail look) or **Outlooker** (desktop-client look). Same 12 emails.
 4. **5:00 on the clock** → open every email, hover/tap links to see where they *really* go, and call
    each one **Phishing** or **Legit**. Actually opening a bad link = compromised, and that email is
-   locked in as a miss.
+   locked in as a miss. An **End simulation** button sits at the bottom right the whole round —
+   ending early posts the score as-is, with unjudged emails counting as misses.
 5. **Results** → score ring, live rank, and a teaching breakdown of every email's tell.
    The score posts to the leaderboard automatically.
 
