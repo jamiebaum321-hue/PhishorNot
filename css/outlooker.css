@@ -1,0 +1,172 @@
+/* ============================================================
+   OUTLOOKER — a faithful desktop-webmail skin (Fluent look).
+   Three panes on desktop: folders / message list / reading pane.
+   ============================================================ */
+.ol {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  height: 100%; display: flex; flex-direction: column; background: #FAF9F8; color: #242424;
+}
+.ol .icbtn {
+  width: 36px; height: 36px; border-radius: 4px; display: inline-flex; align-items: center;
+  justify-content: center; color: #424242; flex: none; transition: background .12s;
+}
+.ol .icbtn:hover { background: rgba(0, 0, 0, .05); }
+
+/* ---------- brand bar ---------- */
+.ol-top { height: 48px; background: #0F6CBD; display: flex; align-items: center; padding: 0 8px; color: #fff; flex: none; gap: 4px; }
+.ol-top .icbtn { color: #fff; width: 40px; height: 40px; }
+.ol-top .icbtn:hover { background: rgba(255, 255, 255, .12); }
+.ol-brand { display: flex; align-items: center; gap: 9px; padding: 0 10px 0 4px; min-width: 176px; }
+.ol-brand .ol-wordmark { color: #fff; font-size: 16.5px; font-weight: 600; letter-spacing: .2px; }
+.ol-search {
+  flex: 1; max-width: 560px; height: 32px; background: rgba(255, 255, 255, .96); border-radius: 4px;
+  display: flex; align-items: center; padding: 0 4px 0 10px; color: #616161; gap: 7px; margin: 0 12px;
+}
+.ol-search input { flex: 1; border: 0; background: none; outline: none; font-size: 14px; color: #242424; font-family: inherit; min-width: 50px; }
+.ol-search input::placeholder { color: #616161; }
+.ol-topright { display: flex; align-items: center; margin-left: auto; gap: 2px; }
+.ol-avatar {
+  width: 30px; height: 30px; border-radius: 50%; background: #B4009E; color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600;
+  flex: none; margin: 0 8px; cursor: default;
+}
+
+/* ---------- command bar ---------- */
+.ol-cmd { height: 44px; background: #fff; border-bottom: 1px solid #E0E0E0; display: flex; align-items: center; padding: 0 12px; gap: 4px; flex: none; }
+.ol-newmail {
+  height: 32px; background: #0F6CBD; color: #fff; border-radius: 4px; display: inline-flex;
+  align-items: center; gap: 8px; padding: 0 14px; font-size: 14px; font-weight: 600; margin-right: 8px;
+}
+.ol-newmail:hover { background: #115EA3; }
+.ol-cmd .sep { width: 1px; height: 22px; background: #E0E0E0; margin: 0 6px; flex: none; }
+.ol-cmd .cmdbtn {
+  height: 32px; border-radius: 4px; display: inline-flex; align-items: center; gap: 7px;
+  padding: 0 9px; font-size: 13px; color: #424242;
+}
+.ol-cmd .cmdbtn:hover { background: rgba(0, 0, 0, .05); }
+.ol-cmd .cmdbtn span { display: none; }
+@media (min-width: 1180px) { .ol-cmd .cmdbtn span { display: inline; } }
+
+/* ---------- panes ---------- */
+.ol-body { flex: 1; display: flex; min-height: 0; }
+
+.ol-folders { width: 224px; background: #FAF9F8; border-right: 1px solid #E0E0E0; padding: 10px 6px; flex: none; overflow-y: auto; }
+.ol-sect { font-size: 12px; font-weight: 600; color: #616161; padding: 8px 12px 4px; display: flex; align-items: center; gap: 6px; }
+.ol-navitem {
+  display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px 0 12px;
+  font-size: 14px; color: #242424; border-radius: 4px; cursor: pointer; margin: 1px 4px;
+  position: relative; user-select: none; white-space: nowrap;
+}
+.ol-navitem:hover { background: #F0F0F0; }
+.ol-navitem.act { background: #EBF3FC; font-weight: 600; color: #0F548C; }
+.ol-navitem.act::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: #0F6CBD; }
+.ol-navitem svg { flex: none; color: #616161; }
+.ol-navitem.act svg { color: #0F6CBD; }
+.ol-navitem .ct { margin-left: auto; font-size: 12px; color: #0F6CBD; font-weight: 600; }
+
+.ol-list { width: 372px; background: #fff; border-right: 1px solid #E0E0E0; display: flex; flex-direction: column; min-width: 0; flex: none; }
+.ol-listtop { padding: 10px 14px 0; flex: none; }
+.ol-listtabs { display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #E0E0E0; padding-bottom: 0; }
+.ol-ltab { padding: 7px 12px 9px; font-size: 14px; font-weight: 600; color: #616161; border-bottom: 2.5px solid transparent; cursor: pointer; }
+.ol-ltab.act { color: #0F6CBD; border-bottom-color: #0F6CBD; }
+.ol-ltab:hover { color: #242424; }
+.ol-filter { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #424242; padding: 4px 8px; border-radius: 4px; }
+.ol-filter:hover { background: rgba(0,0,0,.05); }
+.ol-rows { flex: 1; overflow-y: auto; }
+.ol-row { padding: 8px 14px 9px 10px; border-bottom: 1px solid #F0F0F0; cursor: pointer; position: relative; display: flex; gap: 10px; }
+.ol-row:hover { background: #F5F5F5; }
+.ol-row.sel { background: #EBF3FC; }
+.ol-row.unread::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #0F6CBD; }
+.ol-rowava {
+  width: 32px; height: 32px; border-radius: 50%; flex: none; margin-top: 3px;
+  display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12.5px; font-weight: 600;
+}
+.ol-rowmain { flex: 1; min-width: 0; }
+.ol-r1 { display: flex; align-items: baseline; gap: 8px; }
+.ol-r1 .fr { font-size: 14px; font-weight: 400; color: #242424; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ol-row.unread .ol-r1 .fr { font-weight: 700; }
+.ol-r1 .tm { font-size: 12px; color: #616161; flex: none; }
+.ol-row.unread .ol-r1 .tm { color: #0F6CBD; font-weight: 600; }
+.ol-r2 { font-size: 13.5px; color: #424242; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ol-row.unread .ol-r2 { color: #0F6CBD; font-weight: 600; }
+.ol-r3 { font-size: 13px; color: #616161; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ol-vmark { width: 8px; height: 8px; border-radius: 50%; flex: none; align-self: center; }
+.ol-vmark.phish { background: #FF6B52; }
+.ol-vmark.legit { background: #23A08C; }
+
+/* ---------- reading pane ---------- */
+.ol-read { flex: 1; background: #fff; min-width: 0; display: flex; flex-direction: column; }
+.ol-read-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #616161; font-size: 14px; gap: 14px; padding: 30px; text-align: center; }
+.ol-read-empty svg { color: #C7C7C7; }
+.ol-readscroll { flex: 1; overflow-y: auto; padding: 0 0 130px; }
+.ol-readinner { padding: 18px 28px 0; max-width: 920px; }
+.ol-subject { font-size: 20px; font-weight: 600; color: #242424; line-height: 1.35; margin: 6px 0 14px; }
+.ol-msghead { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0 16px; border-bottom: 1px solid #F0F0F0; margin-bottom: 20px; }
+.ol-msghead .ava {
+  width: 40px; height: 40px; border-radius: 50%; flex: none; display: flex; align-items: center;
+  justify-content: center; color: #fff; font-size: 15px; font-weight: 600;
+}
+.ol-msghead .who { flex: 1; min-width: 0; }
+.ol-msghead .nm { font-size: 14px; font-weight: 600; color: #242424; }
+.ol-msghead .ad { font-size: 12.5px; color: #616161; overflow-wrap: anywhere; }
+.ol-msghead .tome { font-size: 12.5px; color: #616161; margin-top: 3px; }
+.ol-msghead .right { flex: none; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.ol-msghead .when { font-size: 12px; color: #616161; white-space: nowrap; }
+.ol-msghead .acts { display: flex; }
+.ol-mailbody-wrap { font-size: 14px; }
+.ol .mailbody { font-size: 14px; line-height: 1.6; }
+.ol-replyrow { display: flex; gap: 10px; margin: 26px 0 12px; }
+.ol-replybtn {
+  display: inline-flex; align-items: center; gap: 8px; border: 1px solid #D1D1D1;
+  border-radius: 4px; padding: 7px 16px; font-size: 13.5px; font-weight: 600; color: #242424; background: #fff;
+}
+.ol-replybtn:hover { background: #F5F5F5; }
+
+/* mobile back button in reading pane */
+.ol-readback { display: none; height: 44px; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid #F0F0F0; flex: none; background: #fff; }
+
+/* ---------- compose ---------- */
+.ol-composewin {
+  position: fixed; right: 20px; bottom: 0; width: 540px; max-width: calc(100vw - 16px);
+  background: #fff; border-radius: 8px 8px 0 0; box-shadow: 0 8px 28px rgba(0, 0, 0, .28);
+  z-index: 72; display: none; flex-direction: column; border: 1px solid #E0E0E0; border-bottom: 0;
+  font-family: "Segoe UI", -apple-system, sans-serif;
+}
+.ol-composewin.on { display: flex; }
+.ol-composehead { background: #0F6CBD; color: #fff; border-radius: 7px 7px 0 0; padding: 8px 8px 8px 14px; display: flex; align-items: center; font-size: 13.5px; font-weight: 600; }
+.ol-composehead .icbtn { width: 28px; height: 28px; margin-left: auto; color: #fff; }
+.ol-composehead .icbtn:hover { background: rgba(255,255,255,.15); }
+.ol-composewin input, .ol-composewin textarea {
+  border: 0; outline: none; padding: 10px 16px; font-size: 14px; font-family: inherit;
+  border-bottom: 1px solid #F0F0F0; color: #242424; background: #fff;
+}
+.ol-composewin textarea { flex: 1; min-height: 180px; resize: none; border-bottom: 0; }
+.ol-composefoot { padding: 10px 14px; display: flex; gap: 10px; border-top: 1px solid #F0F0F0; }
+.ol-sendbtn { background: #0F6CBD; color: #fff; border-radius: 4px; padding: 8px 22px; font-size: 13.5px; font-weight: 600; }
+.ol-sendbtn:hover { background: #115EA3; }
+
+/* ---------- drawer + responsive ---------- */
+.ol-scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .4); z-index: 64; display: none; }
+.ol-scrim.on { display: block; }
+@media (max-width: 1023px) {
+  .ol-folders {
+    position: fixed; left: 0; top: 0; bottom: 0; z-index: 65; width: 272px;
+    transform: translateX(-105%); transition: transform .22s cubic-bezier(.2, .8, .25, 1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .3); padding-top: 12px;
+  }
+  .ol-folders.open { transform: none; }
+  .ol-list { flex: 1; width: auto; border-right: 0; }
+  .ol-read {
+    position: fixed; inset: var(--hud-h) 0 0 0; z-index: 63; transform: translateX(103%);
+    transition: transform .24s cubic-bezier(.2, .8, .25, 1); box-shadow: -6px 0 30px rgba(0,0,0,.18);
+  }
+  .ol-read.open { transform: none; }
+  .ol-readback { display: flex; }
+  .ol-read-empty { display: none; }
+  .ol-brand { min-width: 0; }
+  .ol-search { margin: 0 6px; }
+  .ol-topright .icbtn { display: none; }
+  .ol-readinner { padding: 14px 16px 0; }
+  .ol-msghead .acts .icbtn { display: none; }
+  .ol-msghead .acts .icbtn[data-flag] { display: inline-flex; }
+}

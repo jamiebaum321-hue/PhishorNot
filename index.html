@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phish or Legit? — The NetSys Group</title>
+<meta name="description" content="12 emails. 5 minutes. Can you spot the scam? A phishing-awareness game with a live leaderboard, by The NetSys Group.">
+<meta name="theme-color" content="#0B0E15">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Phish or Legit?">
+<meta property="og:description" content="12 emails. 5 minutes. Can you spot the scam? Play and claim your spot on the live leaderboard.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/mail.css">
+<link rel="stylesheet" href="css/gmailer.css">
+<link rel="stylesheet" href="css/outlooker.css">
+</head>
+<body>
+
+<!-- ============================ LANDING ============================ -->
+<div class="screen shellbg on" id="s-landing">
+  <div class="pad rise">
+    <p class="brandline"><span class="dot"></span>The NetSys Group &middot; security awareness</p>
+    <h1 class="big">Phish or <em>Legit?</em></h1>
+    <p class="lede">Twelve emails just landed in your inbox. Some are real business. Some are bait with a hook in it. Open every one, check where the links <b>really</b> go, and make the call &mdash; before the clock runs out.</p>
+
+    <div class="chips">
+      <div class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#6FD3C7"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><b>12</b>&nbsp;emails</div>
+      <div class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#E8C15E"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg><b>5:00</b>&nbsp;on the clock</div>
+      <div class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FF8A73"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg><b>Live</b>&nbsp;leaderboard</div>
+    </div>
+
+    <div class="rules">
+      <div class="rule"><b><span class="num">01</span>Judge all twelve</b><span>Open every email and call it: phishing or legit. Skipping counts as a miss.</span></div>
+      <div class="rule"><b><span class="num">02</span>Check the links</b><span>Hover or tap a link to see where it really goes. That's the whole skill.</span></div>
+      <div class="rule"><b><span class="num">03</span>Don't get hooked</b><span>Actually open a bad link and you're compromised &mdash; that email is lost.</span></div>
+      <div class="rule"><b><span class="num">04</span>Speed breaks ties</b><span>Rankings go by correct answers first, then by your time. Read fast, not careless.</span></div>
+    </div>
+
+    <div class="btnrow">
+      <button class="primary" id="btn-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play now</button>
+      <a class="ghost" href="board.html">Live leaderboard
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg></a>
+    </div>
+
+    <p class="finetext">Every company, product and logo inside the game is fictional by design &mdash; the tactics are the real thing. This is a training simulation by The NetSys Group; no real email is sent or received.</p>
+  </div>
+  <div class="qrcard"><div class="qrbox" id="qrLanding"></div><p>Scan to play<br><b>on your phone</b></p></div>
+</div>
+
+<!-- ============================ REGISTER ============================ -->
+<div class="screen shellbg" id="s-register">
+  <div class="pad rise">
+    <p class="brandline"><span class="dot"></span>Step 1 of 2</p>
+    <h1 class="big" style="font-size:clamp(36px,6.5vw,64px)">Who's <em>playing?</em></h1>
+    <div class="formcard">
+      <h3>Put a name on the board</h3>
+      <p class="sub">Your name goes up on the live leaderboard the second you finish. We'll also email you the full answer key &mdash; every tell, explained.</p>
+      <div class="f2">
+        <div class="field"><label for="f-first">First name</label><input id="f-first" autocomplete="given-name" autocapitalize="words" maxlength="60"><div class="err">Need this one.</div></div>
+        <div class="field"><label for="f-last">Last name</label><input id="f-last" autocomplete="family-name" autocapitalize="words" maxlength="60"><div class="err">Need this one.</div></div>
+      </div>
+      <div class="f2">
+        <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" inputmode="email" maxlength="200"><div class="err">That doesn't look like an email address.</div></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40"><div class="err"></div></div>
+      </div>
+      <p class="consent">The NetSys Group, 1 Prospect Park SW, Suite 6E, Brooklyn, NY 11215. We use this to send your results &mdash; never spam. Ironic, we know.</p>
+      <div class="btnrow" style="margin-top:8px">
+        <button class="primary" id="btn-continue">Continue</button>
+        <button class="ghost" id="btn-regback">Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ PICK INBOX ============================ -->
+<div class="screen shellbg" id="s-pick">
+  <div class="pad rise">
+    <p class="brandline"><span class="dot"></span>Step 2 of 2</p>
+    <h1 class="big" style="font-size:clamp(36px,6.5vw,64px)">Choose your <em>inbox</em></h1>
+    <p class="lede">Same twelve emails either way &mdash; pick the mail client that feels like home. The clock starts right after the countdown.</p>
+    <div class="pick">
+      <button class="pickbtn" data-skin="gmailer">
+        <span class="pb-preview" style="display:block;background:#202634">
+          <span class="fauxwin" style="background:#F6F8FC">
+            <span style="display:flex;align-items:center;gap:6px;padding:7px 10px">
+              <svg width="18" height="14" viewBox="0 0 64 48"><path fill="#4285F4" d="M4.36 48H14.5V23.36L0 12.5v31.14C0 46.05 1.95 48 4.36 48z"/><path fill="#34A853" d="M49.5 48h10.14C62.05 48 64 46.05 64 43.64V12.5L49.5 23.36V48z"/><path fill="#FBBC04" d="M0 12.5L14.5 23.36V9.75L6.98 4.11C3.62 1.59 0 3.98 0 8.18v4.32z"/><path fill="#C5221F" d="M64 12.5L49.5 23.36V9.75l7.52-5.64C60.38 1.59 64 3.98 64 8.18v4.32z"/><path fill="#EA4335" d="M14.5 9.75L32 22.86 49.5 9.75V23.36L32 36.5 14.5 23.36V9.75z"/></svg>
+              <span style="flex:1;height:12px;border-radius:6px;background:#EAF1FB"></span>
+            </span>
+            <span style="display:block;height:7px;margin:5px 12px;border-radius:3px;background:#fff;box-shadow:0 14px 0 #fff,28px 0 0 #fff"></span>
+            <span style="display:block;height:7px;margin:7px 12px 0;border-radius:3px;background:#E9EBEF"></span>
+            <span style="display:block;height:7px;margin:7px 12px 0;border-radius:3px;background:#E9EBEF"></span>
+            <span style="display:block;height:7px;margin:7px 12px 0;border-radius:3px;background:#E9EBEF"></span>
+          </span>
+        </span>
+        <span class="pb-body" style="display:block">
+          <span class="pb-logo" id="pickLogoGm"></span>
+          <span class="pb-sub" style="display:block">The webmail look &mdash; tabs, labels, the rounded search bar, hover actions.</span>
+        </span>
+      </button>
+      <button class="pickbtn" data-skin="outlooker">
+        <span class="pb-preview" style="display:block;background:#202634">
+          <span class="fauxwin" style="background:#FAF9F8">
+            <span style="display:block;height:14px;background:#0F6CBD"></span>
+            <span style="display:flex;gap:5px;padding:6px 8px 0">
+              <span style="width:26%;height:44px;border-radius:3px;background:#F0F0F0"></span>
+              <span style="width:34%;height:44px;border-radius:3px;background:#fff;border:1px solid #E8E8E8;box-sizing:border-box"></span>
+              <span style="flex:1;height:44px;border-radius:3px;background:#fff;border:1px solid #E8E8E8;box-sizing:border-box"></span>
+            </span>
+          </span>
+        </span>
+        <span class="pb-body" style="display:block">
+          <span class="pb-logo" id="pickLogoOl"></span>
+          <span class="pb-sub" style="display:block">The desktop-client look &mdash; folder pane, reading pane, command bar.</span>
+        </span>
+      </button>
+    </div>
+    <div class="btnrow"><button class="ghost" id="btn-pickback">Back</button></div>
+  </div>
+</div>
+
+<!-- ============================ COUNTDOWN ============================ -->
+<div class="screen" id="s-count">
+  <div class="countwrap">
+    <div class="count-num tick" id="countNum">3</div>
+    <div class="count-sub">Check every link before you trust it</div>
+  </div>
+</div>
+
+<!-- ============================ PLAY ============================ -->
+<div class="screen" id="s-play">
+  <div id="hud">
+    <div class="hbrand"><svg width="20" height="20" viewBox="0 0 48 48" fill="none"><rect x="4" y="10" width="40" height="30" rx="5" stroke="#6FD3C7" stroke-width="3"/><path d="M5.5 13.5L24 27l18.5-13.5" stroke="#6FD3C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 27v9.5a6 6 0 1 0 12 0v-1.8" stroke="#FF6B52" stroke-width="3" stroke-linecap="round"/></svg><span>PHISH <b>OR LEGIT</b></span></div>
+    <div class="pips" id="pips"></div>
+    <div class="spacer"></div>
+    <div class="hgroup"><span class="hlabel">Judged</span><span class="hval" id="hjudged">0/12</span></div>
+    <div class="hgroup"><span class="hval" id="timer">5:00</span></div>
+  </div>
+  <div id="stage"></div>
+</div>
+
+<!-- ============================ RESULTS ============================ -->
+<div class="screen shellbg" id="s-done">
+  <div class="pad" id="donepad" style="justify-content:flex-start;padding-top:56px"></div>
+</div>
+
+<!-- ============================ GLOBAL OVERLAYS ============================ -->
+<div id="vdock">
+  <span class="vq" id="vq">Your call</span>
+  <button class="vbtn phish" data-v="phish">🎣&nbsp;Phishing</button>
+  <button class="vbtn legit" data-v="legit">✓&nbsp;Legit</button>
+</div>
+<div id="linkbar"></div>
+<div id="toast" role="status"></div>
+<div class="veil" id="veil"><div class="modal" id="modalbox"></div></div>
+<canvas id="confetti"></canvas>
+
+<script src="vendor/qrcode.min.js" defer></script>
+<script src="vendor/supabase.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/util.js" defer></script>
+<script src="js/icons.js" defer></script>
+<script src="js/emails.js" defer></script>
+<script src="js/skin-gmailer.js" defer></script>
+<script src="js/skin-outlooker.js" defer></script>
+<script src="js/game.js" defer></script>
+<script defer>
+  window.addEventListener("DOMContentLoaded", () => {
+    /* logos in the picker (need icons.js loaded) */
+    document.getElementById("pickLogoGm").innerHTML = POL.icon.gmailerLogo(24);
+    document.getElementById("pickLogoOl").innerHTML = POL.icon.outlookerLogo(24);
+  });
+</script>
+</body>
+</html>

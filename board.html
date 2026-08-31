@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live Leaderboard — Phish or Legit?</title>
+<meta name="description" content="The live Phish or Legit leaderboard — updated in real time as players finish. A phishing-awareness game by The NetSys Group.">
+<meta name="theme-color" content="#0B0E15">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body>
+
+<div class="wrap">
+  <div class="bd-main">
+    <div class="bd-head">
+      <div class="bd-title">
+        <h1>Leader<em>board</em></h1>
+        <p class="sub">Phish or Legit? &middot; The NetSys Group</p>
+      </div>
+      <div class="livebadge" id="liveBadge"><span class="ld"></span><span id="liveText">CONNECTING</span></div>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="fbtn" data-win="24h">Last 24 hours</button>
+      <button class="fbtn" data-win="72h">Last 3 days</button>
+      <button class="fbtn" data-win="7d">Last 7 days</button>
+      <button class="fbtn" data-win="all">All time</button>
+      <span class="fcount" id="fcount"></span>
+    </div>
+
+    <div class="board">
+      <div class="bd-headrow"><span>Rank</span><span>Player</span><span style="text-align:right">Score</span><span style="text-align:right">Time</span><span class="wh" style="text-align:right">When</span></div>
+      <div class="bd-rows" id="rows"></div>
+    </div>
+
+    <div class="bd-foot">
+      <div class="bd-qr">
+        <div class="qrbox" id="qrBoard"></div>
+        <div class="t"><b>Scan to play</b><br>12 emails &middot; 5 minutes<br>Your name up here in lights.</div>
+      </div>
+      <div class="bd-credit">
+        Ranked by correct answers, ties broken by time<br>
+        <a href="index.html">← play the game</a> &nbsp;&middot;&nbsp; <span id="tvlink"><a href="board.html?tv=1">TV display mode</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TV-mode right rail -->
+  <div class="bd-rail">
+    <div class="railcard">
+      <div class="qrbig" id="qrTv"></div>
+      <div class="scanline">Scan to play</div>
+      <div class="urltext" id="urlText"></div>
+    </div>
+    <div class="railcard">
+      <div class="bignum" id="statPlayers">0</div>
+      <div class="biglabel" id="statLabel">players today</div>
+    </div>
+    <div class="brandfoot">
+      <svg width="22" height="22" viewBox="0 0 48 48" fill="none"><rect x="4" y="10" width="40" height="30" rx="5" stroke="#6FD3C7" stroke-width="3"/><path d="M5.5 13.5L24 27l18.5-13.5" stroke="#6FD3C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 27v9.5a6 6 0 1 0 12 0v-1.8" stroke="#FF6B52" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>Phish or Legit &middot; The NetSys Group</span>
+    </div>
+  </div>
+</div>
+
+<div id="ticker"></div>
+
+<script src="vendor/qrcode.min.js" defer></script>
+<script src="vendor/supabase.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/board.js" defer></script>
+</body>
+</html>
