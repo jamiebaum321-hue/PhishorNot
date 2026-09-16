@@ -10,6 +10,7 @@ Twelve emails, five minutes, one live leaderboard — and every player is a capt
 | **The game** (QR codes point here) | https://phish-or-legit-teal.vercel.app/ |
 | **Live leaderboard** | https://phish-or-legit-teal.vercel.app/board.html |
 | **TV display mode** (for the booth screen) | https://phish-or-legit-teal.vercel.app/board.html?tv=1 |
+| **Free SEO / GEO / AEO audit** (lead-capture quiz) | https://phish-or-legit-teal.vercel.app/seo |
 
 The leaderboard refreshes itself every **5 seconds** on every screen — a new finisher pops onto the
 board (with a flash and a ticker) moments after they tap their last verdict. Any number of people can
@@ -58,6 +59,49 @@ The browser never holds a database credential — it only talks to three serverl
 - scores can only be **inserted and listed** — there is no update or delete endpoint. Once a score
   is on the board, it's on the board.
 
+## The SEO audit quiz (`/seo`)
+
+A separate lead magnet on the same site: **"Free SEO, GEO & AEO audit, complimentary of The NetSys
+Group — results within five days."** It shares the Neon database and deploys with everything else.
+
+**The flow**
+
+1. **Contact** — full name, work email, phone, company name, and a required tick-box consenting to
+   text messages. All five must be filled before the quiz continues.
+2. **Company size** — Just me / 2–5 / 6–15 / 16–25 / 26–50 / 51+.
+3. **The branch:**
+   - **5 or fewer employees** → a *Send my audit request* button appears right there. Done in 2 steps.
+   - **6 or more** → two extra qualifying questions, because bigger teams are better-fit clients:
+     - *What matters most right now?* (multi-select: ranking, traffic, leads, AI answers, beating a
+       competitor, not sure)
+     - *When was the site last optimized?* (in the last 6 months / over a year ago / nobody's touched
+       it / someone in-house / an agency handles it / no idea)
+4. **Done** — confirmation naming their company and email, what happens next, and a link across to
+   the phishing game.
+
+**Where those leads live:** the `seo_audit_leads` table, same Neon database. Insert-only, like
+everything else — nothing reads it back over the web.
+
+```sql
+select created_at, full_name, work_email, phone, sms_consent,
+       company_name, company_size,
+       coalesce(array_to_string(array(select jsonb_array_elements_text(priorities)), '; '), '') as priorities,
+       last_optimized
+from seo_audit_leads
+order by created_at desc;
+```
+
+Two things worth knowing:
+
+- The page is set to **`noindex`** — it's on a `vercel.app` URL, and an SEO firm doesn't want a
+  staging page competing in search. Delete the `robots` meta tag in `seo/index.html` once it moves
+  to a real domain.
+- The SMS consent box is **required**. To make it optional instead, drop the `if (!consent)` check in
+  `api/seo-lead.js` and the consent branch in `js/seo.js`.
+
+To change the questions or answer options, edit the arrays at the top of `js/seo.js` — then make the
+matching lists in `api/seo-lead.js` identical, since the server ignores values it doesn't recognise.
+
 ## Booth-day checklist
 
 - Put `board.html?tv=1` full-screen (press `F11`) on the TV — it carries a big QR code, the live
@@ -72,6 +116,7 @@ The browser never holds a database credential — it only talks to three serverl
 |---|---|
 | Round length | `TOTAL_SECONDS` in `js/config.js` |
 | The 12 emails + their teaching notes | `js/emails.js` |
+| SEO quiz questions and answer options | `js/seo.js` **and** `api/seo-lead.js` (keep the label lists identical) |
 | Branding / company line | `index.html`, `board.html`, `js/config.js` |
 | Board refresh cadence | `BOARD_POLL_MS` in `js/config.js` |
 | Database connection | `DATABASE_URL` env var on the Vercel project (injected by the Neon integration) |

@@ -1,5 +1,6 @@
 /* ============================================================
-   PHISH OR LEGIT — Neon Postgres connection + schema bootstrap.
+   NEON POSTGRES — connection + schema bootstrap.
+   Serves both the Phish or Legit game and the SEO audit form.
    The Vercel↔Neon integration injects the connection string as
    an env var; we accept the common names it uses.
    ============================================================ */
@@ -47,6 +48,21 @@ export function ensureSchema() {
       )`;
       await sql`create index if not exists phishorlegit_scores_rank_idx
         on phishorlegit_scores (created_at desc, score desc, time_ms asc)`;
+      await sql`create table if not exists seo_audit_leads (
+        id uuid primary key default gen_random_uuid(),
+        full_name text not null,
+        work_email text not null,
+        phone text not null,
+        sms_consent boolean not null default false,
+        company_name text not null,
+        company_size text not null,
+        priorities jsonb,
+        last_optimized text,
+        source text not null default 'seo-audit',
+        created_at timestamptz not null default now()
+      )`;
+      await sql`create index if not exists seo_audit_leads_created_idx
+        on seo_audit_leads (created_at desc)`;
     })().catch((e) => { ready = undefined; throw e; });
   }
   return ready;
