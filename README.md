@@ -12,6 +12,9 @@ Twelve emails, five minutes, one live leaderboard — and every player is a capt
 | **TV display mode** (for the booth screen) | https://phish-or-legit-teal.vercel.app/board.html?tv=1 |
 | **Free SEO / GEO / AEO audit** (lead-capture quiz) | https://phish-or-legit-teal.vercel.app/seo |
 
+The two sites cross-link both ways: the game's landing and results screens carry a **Go to SEO audit**
+button, and the audit page carries **Go to game** in the hero and on its confirmation screen.
+
 The leaderboard refreshes itself every **5 seconds** on every screen — a new finisher pops onto the
 board (with a flash and a ticker) moments after they tap their last verdict. Any number of people can
 play at once.

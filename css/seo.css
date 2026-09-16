@@ -206,9 +206,13 @@ p.qsub { font-size: 14.5px; color: #98A1B2; margin: 0 0 22px; line-height: 1.55;
   padding: 15px 22px; font-size: 14px; font-weight: 700; font-stretch: 88%; letter-spacing: .03em;
   border: 1px solid var(--line-soft); color: var(--ink-dim); border-radius: 10px;
   transition: border-color .14s, color .14s, background .14s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
 }
+.ghost svg { flex: none; }
 .ghost:hover { border-color: #4A5466; color: #fff; background: rgba(255, 255, 255, .03); }
 .ghost.wide { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin-top: 18px; }
+.ghost.xlink { border-color: rgba(111, 211, 199, .38); color: var(--teal); }
+.ghost.xlink:hover { border-color: var(--teal); background: rgba(111, 211, 199, .09); color: var(--teal-bright); }
 .skip { font-size: 13px; color: var(--ink-faint); text-decoration: underline; text-underline-offset: 3px; }
 .skip:hover { color: var(--ink-dim); }
 

@@ -114,6 +114,8 @@ h1.big em { font-style: normal; color: var(--teal); text-shadow: 0 0 34px rgba(1
 }
 .ghost:hover { border-color: #4A5466; color: #fff; background: rgba(255, 255, 255, .03); }
 
+.ghost.xlink { border-color: rgba(111, 211, 199, .38); color: var(--teal); }
+.ghost.xlink:hover { border-color: var(--teal); background: rgba(111, 211, 199, .09); color: var(--teal-bright); }
 .finetext { margin-top: 30px; font-size: 12.5px; color: #788196; line-height: 1.65; max-width: 68ch; }
 
 /* QR card (landing, desktop) */
