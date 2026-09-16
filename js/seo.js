@@ -170,10 +170,15 @@
     btn.disabled = true;
     btn.textContent = "Sending…";
     errBox.classList.remove("on");
+    /* Expo wi-fi drops connections; without this the button hangs on
+       "Sending…" forever with no way back. */
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15000);
     try {
       const r = await fetch("/api/seo-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: ctl.signal,
         body: JSON.stringify({
           full_name: val("f-name"),
           work_email: val("f-email"),
@@ -192,11 +197,15 @@
       $("#doneEmail").textContent = val("f-email");
       go("done");
     } catch (e) {
-      errBox.textContent = "We couldn't send that — " + (e.message || "network error") + ". Give it another go.";
+      const why = e.name === "AbortError"
+        ? "the connection timed out"
+        : (e.message || "network error");
+      errBox.textContent = "We couldn't send that — " + why + ". Tap the button to try again.";
       errBox.classList.add("on");
       btn.disabled = false;
       btn.textContent = label;
     } finally {
+      clearTimeout(timer);
       S.sending = false;
     }
   }

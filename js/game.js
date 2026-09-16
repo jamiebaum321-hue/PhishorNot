@@ -10,10 +10,20 @@
   const $ = (s) => document.querySelector(s);
 
   async function api(path, opts) {
-    const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error((j && j.error) || "HTTP " + r.status);
-    return j;
+    /* Same reason as the audit form: a dropped connection must fail
+       loudly so the player can retry, not hang silently. */
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(path, { headers: { "Content-Type": "application/json" }, signal: ctl.signal, ...opts });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error((j && j.error) || "HTTP " + r.status);
+      return j;
+    } catch (e) {
+      throw new Error(e.name === "AbortError" ? "connection timed out" : (e.message || "network error"));
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   const game = {
