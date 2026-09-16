@@ -208,6 +208,7 @@ p.qsub { font-size: 14.5px; color: #98A1B2; margin: 0 0 22px; line-height: 1.55;
   transition: border-color .14s, color .14s, background .14s;
 }
 .ghost:hover { border-color: #4A5466; color: #fff; background: rgba(255, 255, 255, .03); }
+.ghost.wide { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 9px; margin-top: 18px; }
 .skip { font-size: 13px; color: var(--ink-faint); text-decoration: underline; text-underline-offset: 3px; }
 .skip:hover { color: var(--ink-dim); }
 

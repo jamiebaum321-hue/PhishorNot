@@ -201,6 +201,31 @@
     }
   }
 
+  /* ---------- reset for the next person at the booth ---------- */
+  const SEND_LABEL = "Send my audit request";
+
+  $("#btn-reset").addEventListener("click", () => {
+    ["f-name", "f-email", "f-phone", "f-company"].forEach((id) => { $("#" + id).value = ""; bad(id, false); });
+    $("#f-consent").checked = false;
+    $("#consentBox").classList.remove("bad");
+    $("#consentErr").style.display = "none";
+
+    S.size = null; S.prios.clear(); S.lastOpt = null; S.done = false; S.sending = false;
+    document.querySelectorAll("#sizes .size, #prios .opt, #opti .opt").forEach((x) => x.classList.remove("sel"));
+    $("#row2").style.display = "none";
+    hideErr();
+
+    /* a finished submit leaves both send buttons disabled and mid-flight */
+    [["#btn-2", SEND_LABEL], ["#btn-4", SEND_LABEL]].forEach(([sel, label]) => {
+      $(sel).disabled = false;
+      $(sel).textContent = label;
+    });
+
+    go(1);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("#f-name").focus();
+  });
+
   labels();
   $("#bar").style.width = "0%";
 })();

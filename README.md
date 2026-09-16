@@ -76,8 +76,9 @@ Group — results within five days."** It shares the Neon database and deploys w
        competitor, not sure)
      - *When was the site last optimized?* (in the last 6 months / over a year ago / nobody's touched
        it / someone in-house / an agency handles it / no idea)
-4. **Done** — confirmation naming their company and email, what happens next, and a link across to
-   the phishing game.
+4. **Done** — confirmation naming their company and email, what happens next, a link across to the
+   phishing game, and a **"Next person — start a new submission"** button that wipes the form and
+   returns to step 1, so the same tablet can take walk-up after walk-up without a reload.
 
 **Where those leads live:** the `seo_audit_leads` table, same Neon database. Insert-only, like
 everything else — nothing reads it back over the web.
@@ -108,6 +109,8 @@ matching lists in `api/seo-lead.js` identical, since the server ignores values i
   player count, and pops a ticker whenever someone finishes.
 - Default TV window is *last 24 hours*; pin a different one with `?tv=1&window=72h|7d|all`.
 - Tablets/phones for walk-ups: just load the game URL. After each player, tap **New player**.
+- Running the audit form on a tablet too? After each submission tap **Next person** on the
+  confirmation screen — it clears every field and selection for the next walk-up.
 - The QR codes are generated from the page's own URL — they keep working if the domain ever changes.
 
 ## Tuning it
